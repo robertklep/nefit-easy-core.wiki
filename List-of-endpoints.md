@@ -1,3 +1,32 @@
+## Gas Usage History
+
+The gas usage history (up to 15 years) is paged, where each page shows the daily gas usage for up to 32 days.
+
+To determine the current page index, first retrieve the gas usage pointer:
+```
+/ecus/rrc/recordings/gasusagePointer
+```
+
+Next, take that value and determine the (rounded down) factor of 32 for it:
+```
+PAGE = Math.ceil(POINTER / 32)
+```
+
+Use the page value to retrieve the data:
+```
+/ecus/rrc/recordings/gasusage?page=PAGE
+```
+
+## Outdoor Temperature
+
+```
+/system/sensors/temperatures/outdoor_t1
+```
+
+If your boiler doesn't have an outdoor temperature sensor, the values will be provided by the Nefit backend (using local data retrieved from a online weather service).
+
+## The rest
+
 ```
 /dhwCircuits/dhwA/dhwCurrentSwitchpoint
 /dhwCircuits/dhwA/dhwNextSwitchpoint
@@ -27,8 +56,6 @@
 /ecus/rrc/pm/refillneeded/status
 /ecus/rrc/pm/shorttapping/status
 /ecus/rrc/pm/systemleaking/status
-/ecus/rrc/recordings/gasusage
-/ecus/rrc/recordings/gasusagePointer
 /ecus/rrc/recordings/yearTotal
 /ecus/rrc/selflearning/learnedprogram
 /ecus/rrc/selflearning/nextSwitchpoint
@@ -86,5 +113,4 @@
 /system/interfaces/ems/brandbit
 /system/location/latitude
 /system/location/longitude
-/system/sensors/temperatures/outdoor_t1
 ```
