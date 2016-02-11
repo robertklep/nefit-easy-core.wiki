@@ -3,31 +3,53 @@
 The gas usage history (up to 15 years) is paged, where each page shows the daily gas usage for up to 32 days.
 
 To determine the current page index, first retrieve the gas usage pointer:
-```
+
+``` 
 /ecus/rrc/recordings/gasusagePointer
 ```
 
 Next, take that value and determine the (rounded down) factor of 32 for it:
-```
+
+``` 
 PAGE = Math.ceil(POINTER / 32)
 ```
 
 Use the page value to retrieve the data:
-```
+
+``` 
 /ecus/rrc/recordings/gasusage?page=PAGE
 ```
 
+## Overall Gas Usage (YTD)
+
+``` 
+/ecus/rrc/recordings/yearTotal
+```
+
+Value is in kWh.
+
+To convert to m³, the Easy uses a conversion factor of `0.12307692F` (`kWh * 0.12307692f = m³`) for natural gas (which means a calorific value of 29MJ/m³).
+
+For LPG usage, the conversion factor is  `0.040742416F`.
+
 ## Outdoor Temperature
 
-```
+``` 
 /system/sensors/temperatures/outdoor_t1
 ```
 
-If your boiler doesn't have an outdoor temperature sensor, the values will be provided by the Nefit backend (using local data retrieved from a online weather service).
+If your boiler doesn't have an outdoor temperature sensor, the values will be provided by the Nefit backend using data retrieved from a online weather service. For this, it uses the geolocation of the boiler, as supplied by the user (by means of entering a postal code in the mobile app).
+
+To query the location, use these two endpoints:
+
+``` 
+/system/location/latitude
+/system/location/longitude
+```
 
 ## The rest
 
-```
+``` 
 /dhwCircuits/dhwA/dhwCurrentSwitchpoint
 /dhwCircuits/dhwA/dhwNextSwitchpoint
 /dhwCircuits/dhwA/dhwOffDuringAbsence
@@ -111,6 +133,4 @@ If your boiler doesn't have an outdoor temperature sensor, the values will be pr
 /system/appliance/type
 /system/appliance/version
 /system/interfaces/ems/brandbit
-/system/location/latitude
-/system/location/longitude
 ```
