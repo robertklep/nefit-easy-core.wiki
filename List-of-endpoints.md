@@ -54,6 +54,7 @@ To query the location, use these two endpoints:
 /dhwCircuits/dhwA/dhwNextSwitchpoint
 /dhwCircuits/dhwA/dhwOffDuringAbsence
 /dhwCircuits/dhwA/dhwOffDuringNight
+/dhwCircuits/dhwA/dhwOperationManualMode
 /dhwCircuits/dhwA/dhwOperationMode
 /dhwCircuits/dhwA/dhwOperationType
 /dhwCircuits/dhwA/dhwProgram0
