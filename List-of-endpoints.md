@@ -20,6 +20,13 @@ Use the page value to retrieve the data:
 /ecus/rrc/recordings/gasusage?page=PAGE
 ```
 
+Values in the response:
+
+* `d`: date (`DD-MM-YYYY`)
+* `T`: outdoor temperature × 10
+* `ch` : kWh (see below) used for central heating
+* `hw` : kWh used for hot water
+
 ## Overall Gas Usage (YTD)
 
 ``` 
