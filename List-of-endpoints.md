@@ -35,7 +35,7 @@ Values in the response:
 
 Value is in kWh.
 
-To convert to m³, the Easy uses a conversion factor of `0.12307692F` (`kWh * 0.12307692f = m³`) for natural gas (which means a calorific value of 29MJ/m³).
+To convert to m³, the Easy app uses a conversion factor of `0.12307692F` (`kWh * 0.12307692f = m³`) for natural gas, which means a calorific value of 29MJ/m³ (specifically for Dutch users, this value is rather low, and a value of 35MJ/m³ is more realistic. More information can be found [on the Gasunie website](https://www.gasunietransportservices.nl/aangeslotenen/gaskwaliteit-en-meetzaken/calorische-waarden)).
 
 For LPG usage, the conversion factor is  `0.040742416F`.
 
