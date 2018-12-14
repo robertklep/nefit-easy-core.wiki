@@ -54,6 +54,26 @@ To query the location, use these two endpoints:
 /system/location/longitude
 ```
 
+## Shower timer
+
+### Check if boiler supports it
+
+```
+/dhwCircuits/dhwA/extraDhw/supported
+```
+
+### Get/set shower timer duration (in minutes)
+
+```
+/dhwCircuits/dhwA/extraDhw/duration
+```
+
+### Get/set shower time status (on/off)
+
+```
+/dhwCircuits/dhwA/extraDhw/status
+```
+
 ## The rest
 
 ``` 
@@ -67,9 +87,6 @@ To query the location, use these two endpoints:
 /dhwCircuits/dhwA/dhwProgram0
 /dhwCircuits/dhwA/dhwProgram1
 /dhwCircuits/dhwA/dhwProgram2
-/dhwCircuits/dhwA/extraDhw/duration
-/dhwCircuits/dhwA/extraDhw/status
-/dhwCircuits/dhwA/extraDhw/supported
 /dhwCircuits/dhwA/hotWaterSystem
 /dhwCircuits/dhwA/thermaldesinfect/lastresult
 /dhwCircuits/dhwA/thermaldesinfect/state
