@@ -4,19 +4,19 @@ The gas usage history (up to 15 years) is paged, where each page shows the daily
 
 To determine the current page index, first retrieve the gas usage pointer:
 
-``` 
+```
 /ecus/rrc/recordings/gasusagePointer
 ```
 
 Next, take that value and determine the (rounded down) factor of 32 for it:
 
-``` 
+```
 PAGE = Math.ceil(POINTER / 32)
 ```
 
 Use the page value to retrieve the data:
 
-``` 
+```
 /ecus/rrc/recordings/gasusage?page=PAGE
 ```
 
@@ -29,7 +29,7 @@ Values in the response:
 
 ## Overall Gas Usage (YTD)
 
-``` 
+```
 /ecus/rrc/recordings/yearTotal
 ```
 
@@ -41,7 +41,7 @@ For LPG usage, the conversion factor is  `0.040742416F`.
 
 ## Outdoor Temperature
 
-``` 
+```
 /system/sensors/temperatures/outdoor_t1
 ```
 
@@ -49,7 +49,7 @@ If your boiler doesn't have an outdoor temperature sensor, the values will be pr
 
 To query the location, use these two endpoints:
 
-``` 
+```
 /system/location/latitude
 /system/location/longitude
 ```
@@ -76,7 +76,7 @@ To query the location, use these two endpoints:
 
 ## The rest
 
-``` 
+```
 /dhwCircuits/dhwA/dhwCurrentSwitchpoint
 /dhwCircuits/dhwA/dhwNextSwitchpoint
 /dhwCircuits/dhwA/dhwOffDuringAbsence
@@ -93,6 +93,8 @@ To query the location, use these two endpoints:
 /dhwCircuits/dhwA/thermaldesinfect/time
 /dhwCircuits/dhwA/thermaldesinfect/weekday
 /ecus/rrc/dayassunday/day
+/ecus/rrc/dayassunday/day%d/active
+/ecus/rrc/dayassunday/day%d/mode
 /ecus/rrc/homeentrancedetection/userprofile
 /ecus/rrc/installerdetails
 /ecus/rrc/lockuserinterface
@@ -133,6 +135,7 @@ To query the location, use these two endpoints:
 /gateway/remote/tempsid
 /gateway/remote/tempsidexptime
 /gateway/serialnumber
+/gateway/time/timezone
 /gateway/update/strategy
 /gateway/uuid
 /gateway/versionFirmware
@@ -144,9 +147,13 @@ To query the location, use these two endpoints:
 /heatingCircuits/hc1/holidayMode/start
 /heatingCircuits/hc1/holidayMode/status
 /heatingCircuits/hc1/holidayMode/temperature
+/heatingCircuits/hc1/manualTempOverride/status
+/heatingCircuits/hc1/manualTempOverride/temperature
 /heatingCircuits/hc1/operationMode
 /heatingCircuits/hc1/temperatureAdjustment
+/heatingCircuits/hc1/temperatureRoomManual
 /heatingCircuits/hc1/type
+/heatingCircuits/hc1/usermode
 /notifications
 /system/appliance/boilermaintenancerequest
 /system/appliance/causecode
